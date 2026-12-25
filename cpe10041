@@ -1,0 +1,31 @@
+#include <stdio.h>
+int main(){
+    int t;
+    scanf("%d", &t);
+    for(int i=0;i<t;i++){
+        int r;
+        scanf("%d", &r);
+        int s[500];
+        for(int j=0;j<r;j++){
+            scanf("%d", &s[j]);
+        }
+        for(int a=0;a<r-1;a++){
+            for(int b=a+1;b<r;b++){
+                if(s[a]>s[b]){
+                    int temp=s[a];
+                    s[a]=s[b];
+                    s[b]=temp;
+                }
+            }
+        }
+        int mid=s[r/2];
+        int sum=0;
+        for(int j=0;j<r;j++){
+            int dist=s[j]-mid;
+            if(dist<0){
+                dist=-dist;
+            }
+            sum+=dist;
+        }printf("%d\n", sum);
+    }return 0;
+}
