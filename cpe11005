@@ -1,0 +1,40 @@
+#include <stdio.h>
+int main() {
+    int cost[36], sum[37];
+    int t, k, i, q, b, best;
+    long long n, x;
+
+    scanf("%d", &t);
+    for (k = 1; k <= t; k++) {
+        for (i = 0; i < 36; i++)
+            scanf("%d", &cost[i]);
+
+        if (k > 1) printf("\n");
+        printf("Case %d:\n", k);
+
+        scanf("%d", &q);
+        while (q--) {
+            scanf("%lld", &n);
+
+            best = 2000000000;
+            for (b = 2; b <= 36; b++) {
+                x = n;
+                sum[b] = 0;
+                do {
+                    sum[b] += cost[x % b];
+                    x /= b;
+                } while (x > 0);
+
+                if (sum[b] < best)
+                    best = sum[b];
+            }
+
+            printf("Cheapest base(s) for number %lld:", n);
+            for (b = 2; b <= 36; b++)
+                if (sum[b] == best)
+                    printf(" %d", b);
+            printf("\n");
+        }
+    }
+    return 0;
+}
