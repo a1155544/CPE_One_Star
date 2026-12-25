@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+int main() {
+    int t, n, k, i;
+    double p, q, all, before;
+
+    scanf("%d", &t);
+    while (t--) {
+        scanf("%d %lf %d", &n, &p, &k);
+
+        if (p == 0) {
+            printf("0.0000\n");
+            continue;
+        }
+
+        q = 1 - p;
+        all = 1;
+        before = 1;
+        for (i = 0; i < n; i++)
+            all *= q;
+        for (i = 1; i < k; i++)
+            before *= q;
+
+        printf("%.4f\n", before * p / (1 - all));
+    }
+    return 0;
+}
