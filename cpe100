@@ -1,0 +1,30 @@
+#include <stdio.h>
+int main(){
+    int a,b;
+    while(scanf("%d %d", &a,&b)!=EOF){
+        int x=a;
+        int y=b;
+        if(x>y){
+            int temp=x;
+            x=y;
+            y=temp;
+        }
+        int z=0;
+        for(int i=x;i<=y;i++){
+            long long n=i;
+            int count=1;
+
+            while(n!=1){
+                if(n%2!=0){
+                    n=3*n+1;
+                }else{
+                    n=n/2;
+                }count++;
+            }if(count>z){
+                z=count;
+            }
+        }
+        printf("%d %d %d\n", a,b,z);
+    }
+    return 0;
+}
