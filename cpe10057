@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+int cnt[65536];
+
+int main() {
+    int n, x, i, sum, lo, hi, same;
+
+    while (scanf("%d", &n) == 1) {
+        for (i = 0; i < 65536; i++)
+            cnt[i] = 0;
+        for (i = 0; i < n; i++) {
+            scanf("%d", &x);
+            cnt[x]++;
+        }
+
+        sum = 0;
+        lo = -1;
+        hi = -1;
+        for (i = 0; i < 65536 && hi < 0; i++) {
+            sum += cnt[i];
+            if (lo < 0 && sum >= (n + 1) / 2) lo = i;
+            if (sum >= n / 2 + 1) hi = i;
+        }
+
+        same = cnt[lo];
+        if (hi != lo) same += cnt[hi];
+
+        printf("%d %d %d\n", lo, same, hi - lo + 1);
+    }
+    return 0;
+}
