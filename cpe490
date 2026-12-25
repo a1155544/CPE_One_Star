@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+int main() {
+    char s[101][105];
+    int len[101];
+    int n = 0, max = 0, i, j;
+
+    while (n < 101 && fgets(s[n], 105, stdin) != NULL) {
+        i = 0;
+        while (s[n][i] != '\0' && s[n][i] != '\n' && s[n][i] != '\r')
+            i++;                    /* 自己算長度 */
+        len[n] = i;
+        if (i > max) max = i;
+        n++;
+    }
+
+    for (j = 0; j < max; j++) {             /* 第 j 個字元 */
+        for (i = n - 1; i >= 0; i--) {      /* 從最後一行往前 */
+            if (j < len[i])
+                putchar(s[i][j]);
+            else
+                putchar(' ');               /* 太短就補空格 */
+        }
+        putchar('\n');
+    }
+    return 0;
+}
