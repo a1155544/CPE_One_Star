@@ -1,0 +1,27 @@
+#include <stdio.h>
+int main(){
+    char a[1001], b[1001];
+    int i,j;
+
+    while(scanf("%s %s", a, b)!=EOF){
+        for(i='a';i<='z';i++){
+            int n1=0, n2=0;
+
+            for(j=0;a[j]!='\0';j++){
+                if(a[j]==i)
+                    n1++;
+            }
+
+            for(j=0;b[j]!='\0';j++){
+                if(b[j]==i)
+                    n2++;
+            }
+
+            while(n1>0&&n2>0){
+                printf("%c", i);
+                n1--;
+                n2--;
+            }
+        }printf("\n");
+    }return 0;
+}
