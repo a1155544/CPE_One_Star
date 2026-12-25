@@ -1,0 +1,32 @@
+#include <stdio.h>
+int main() {
+    int n, top, north, west, t;
+    char cmd[10];
+
+    while (scanf("%d", &n) == 1 && n != 0) {
+        top = 1;
+        north = 2;
+        west = 3;
+
+        while (n--) {
+            scanf("%s", cmd);
+            t = top;
+            if (cmd[0] == 'n') {
+                top = 7 - north;
+                north = t;
+            } else if (cmd[0] == 's') {
+                top = north;
+                north = 7 - t;
+            } else if (cmd[0] == 'w') {
+                top = 7 - west;
+                west = t;
+            } else {
+                top = west;
+                west = 7 - t;
+            }
+        }
+
+        printf("%d\n", top);
+    }
+    return 0;
+}
