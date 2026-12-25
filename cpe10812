@@ -1,0 +1,16 @@
+#include <stdio.h>
+int main() {
+    long long s, d;
+    int t;
+
+    scanf("%d", &t);
+    while (t--) {
+        scanf("%lld %lld", &s, &d);
+
+        if (s < d || (s + d) % 2 != 0)
+            printf("impossible\n");
+        else
+            printf("%lld %lld\n", (s + d) / 2, (s - d) / 2);
+    }
+    return 0;
+}
