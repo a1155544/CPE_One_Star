@@ -1,0 +1,34 @@
+#include <stdio.h>
+int main(){
+    int n,m,x,y;
+    while(scanf("%d %d", &n, &m)!=EOF){
+        if(m==0||m==1||m>n){
+            printf("Boring!\n");
+        }else{
+            x=n;
+            y=m;
+            int a[100];
+            int is_boring=0;
+            int count=0;
+            a[count++]=x;
+            while(x!=1){
+                if(x%y!=0){
+                    is_boring=1;
+                    break;
+                }
+                x=x/y;
+                a[count++]=x;
+            }
+            if(is_boring==1){
+                printf("Boring!\n");
+            }else{
+                for(int i=0;i<count;i++){
+                    printf("%d", a[i]);
+                    if(i<count-1){
+                        printf(" ");
+                    }
+                }printf("\n");
+            }
+        }
+    }return 0;
+}
