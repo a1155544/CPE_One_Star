@@ -1,0 +1,30 @@
+#include <stdio.h>
+int main() {
+    double s, a, r, rad, h, term, sum;
+    double pi = 3.14159265358979323846;
+    char unit[10];
+    int i;
+
+    while (scanf("%lf %lf %s", &s, &a, unit) == 3) {
+        if (unit[0] == 'm')
+            a /= 60;
+        while (a >= 360)
+            a -= 360;
+        if (a > 180)
+            a = 360 - a;
+
+        r = 6440 + s;
+        rad = a * pi / 180;
+
+        h = rad / 2;
+        term = h;
+        sum = h;
+        for (i = 1; i <= 15; i++) {
+            term *= -h * h / (2 * i * (2 * i + 1));
+            sum += term;
+        }
+
+        printf("%.6f %.6f\n", r * rad, 2 * r * sum);
+    }
+    return 0;
+}
