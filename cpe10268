@@ -1,0 +1,25 @@
+#include <stdio.h>
+int main() {
+    long long x, a, p, d;
+    int c;
+
+    while (scanf("%lld", &x) == 1) {
+        p = 0;
+        d = 0;
+
+        while (scanf("%lld", &a) == 1) {
+            d = d * x + p;
+            p = p * x + a;
+
+            c = getchar();
+            while (c == ' ' || c == '\t' || c == '\r')
+                c = getchar();
+            if (c == '\n' || c == EOF)
+                break;
+            ungetc(c, stdin);
+        }
+
+        printf("%lld\n", d);
+    }
+    return 0;
+}
