@@ -1,0 +1,37 @@
+#include <stdio.h>
+int main(){
+    int n,m;
+    int field_count=1;
+    while(scanf("%d %d", &n, &m)==2&&(n!=0||m!=0)){
+        printf("Field #%d:\n", field_count);
+        char field[105][105];
+        for(int i=0;i<n;i++){
+            scanf("%s", field[i]);
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(field[i][j]=='*'){
+                    printf("*");
+                }else{
+                    int mine_count=0;
+                    for(int di=-1;di<=1;di++){
+                        for(int dj=-1;dj<=1;dj++){
+                            if(di==0&&dj==0){
+                                continue;
+                            }
+                            int ni=i+di;
+                            int nj=j+dj;
+                            if(ni>=0&&ni<n&&nj>=0&&nj<m){
+                                if(field[ni][nj]=='*'){
+                                    mine_count++;
+                                }
+                            }
+                        }
+                    }printf("%d", mine_count);
+                }
+            }printf("\n");
+        }
+        field_count++;
+        }
+    return 0;
+}
