@@ -1,0 +1,30 @@
+#include <stdio.h>
+int main(){
+    char s[1005];
+    while(scanf("%s", s)==1&&s[0]!='0'){
+        int count=1;
+        int sum=0;
+        int is=1;
+        for(int i=0;s[i]!='\0';i++){
+            sum+=s[i]-'0';
+        }
+        if(sum%9!=0){
+            is=0;
+        }
+        if(is==1){
+            while(sum!=9){
+                count++;
+                int cnt=0;
+                while(sum>0){
+                    cnt+=sum%10;
+                    sum/=10;
+                }sum=cnt;
+            }
+        }
+        if(is==1){
+            printf("%s is a multiple of 9 and has 9-degree %d.\n", s,count);
+        }else{
+            printf("%s is not a multiple of 9.\n",s);
+        }
+    }return 0;
+}
