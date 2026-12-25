@@ -1,0 +1,23 @@
+#include <stdio.h>
+int main(){
+    int n;
+    int a,b;
+    int sum;
+
+    while(scanf("%d", &n)!=EOF&&n!=0){
+        sum=0;
+        for(a=1;a<n;a++){
+            for(b=a+1;b<=n;b++){
+                int x=a;
+                int y=b;
+                while(y!=0){
+                    int temp=x%y;
+                    x=y;
+                    y=temp;
+                }
+                sum+=x;
+            }
+        }
+        printf("%d\n", sum);
+    }return 0;
+}
