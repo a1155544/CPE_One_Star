@@ -1,0 +1,39 @@
+#include <stdio.h>
+int main(){
+    int t;
+    while(scanf("%d", &t)!=EOF){
+        int a[3005];
+        for(int i=0;i<t;i++){
+            scanf("%d", &a[i]);
+        }
+        int diff[3005];
+        for(int j=0;j<t-1;j++){
+            int temp=a[j]-a[j+1];
+            if(temp<0){
+                temp=-temp;
+            }
+            diff[j]=temp;
+        }
+        for(int i=0;i<t-2;i++){
+            for(int j=0;j<t-2-i;j++){
+                if(diff[j]>diff[j+1]){
+                int temp_swap=diff[j];
+                diff[j]=diff[j+1];
+                diff[j+1]=temp_swap;
+                }
+            }
+        }
+        int is_jolly=1;
+        for(int i=0;i<t-1;i++){
+            if(diff[i]!=i+1){
+                is_jolly=0;
+                break;
+            }
+        }
+        if(is_jolly==1){
+            printf("Jolly\n");
+        }else{
+            printf("Not jolly\n");
+        }
+    }return 0;
+}
