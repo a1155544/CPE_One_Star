@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+char s[100000];
+
+int main() {
+    int i, v, max, n;
+    long sum;
+
+    while (fgets(s, sizeof(s), stdin) != NULL) {
+        sum = 0;
+        max = 1;
+        for (i = 0; s[i] != '\0'; i++) {
+            if (s[i] >= '0' && s[i] <= '9') v = s[i] - '0';
+            else if (s[i] >= 'A' && s[i] <= 'Z') v = s[i] - 'A' + 10;
+            else if (s[i] >= 'a' && s[i] <= 'z') v = s[i] - 'a' + 36;
+            else continue;
+
+            sum += v;
+            if (v > max) max = v;
+        }
+
+        for (n = max + 1; n <= 62; n++)
+            if (sum % (n - 1) == 0)
+                break;
+
+        if (n <= 62)
+            printf("%d\n", n);
+        else
+            printf("such number is impossible!\n");
+    }
+    return 0;
+}
